@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i.Logic - Ecosistema Tecnológico de Alto Rendimiento</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030303; /* Negro ultra profundo */
+        }
+        
+        /* Patrón de cuadrícula tecnológica sutil */
+        .bg-grid-pattern {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+        }
+
+        /* =========================================================
+           1. TRANSICIÓN GLOBAL DE DIFUMINADO AL CAMBIAR DE SECCIÓN
+           ========================================================= */
+        #main-content {
+            transition: filter 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: filter, opacity;
+        }
+        
+        /* Clase activada por JavaScript al hacer clic en el menú */
+        .blur-transition {
+            filter: blur(40px) !important;
+            opacity: 0 !important;
+            transform: scale(0.98);
+        }
+
+        /* =========================================================
+           2. ANIMACIÓN DE REVELADO MIENTRAS HACES SCROLL
+           ========================================================= */
+        .reveal-element {
+            opacity: 0;
+            filter: blur(25px); /* Desenfoque intenso inicial */
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, filter, transform;
+        }
+        
+        .reveal-element.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0) scale(1);
+        }
+
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* =========================================================
+           3. FONDO MESH GRADIENT (NUBE DE COLORES DIFUMINADOS)
+           ========================================================= */
+        @keyframes fluid-bg {
+            0% { transform: translate(0, 0) scale(1); filter: hue-rotate(0deg); }
+            33% { transform: translate(25%, -15%) scale(1.1); filter: hue-rotate(40deg); }
+            66% { transform: translate(-20%, 20%) scale(0.9); filter: hue-rotate(-30deg); }
+            100% { transform: translate(0, 0) scale(1); filter: hue-rotate(0deg); }
+        }
+        .animate-fluid-bg {
+            animation: fluid-bg 20s infinite alternate ease-in-out;
+            will-change: transform, filter;
+        }
+        .delay-bg-1 { animation-delay: 0s; }
+        .delay-bg-2 { animation-delay: -5s; }
+        .delay-bg-3 { animation-delay: -10s; }
+        .delay-bg-4 { animation-delay: -15s; }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-shimmer {
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #1f1f1f; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #333; }
+    </style>
+</head>
+<body class="min-h-screen text-gray-50 selection:bg-indigo-500/30 overflow-x-hidden relative">
+
+    <!-- Fondo de Cuadrícula -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-grid-pattern opacity-50"></div>
+
+    <!-- NUEVO: Contenedor Mesh Gradient (Desenfoque extremo nativo) -->
+    <!-- El filter: blur(120px) asegura que todo adentro sea una nube de humo perfecta -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none" style="filter: blur(120px); opacity: 0.65; transform: translateZ(0);">
+        <div class="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] bg-indigo-600 rounded-full mix-blend-screen animate-fluid-bg delay-bg-1"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[50vw] h-[50vw] bg-cyan-500 rounded-full mix-blend-screen animate-fluid-bg delay-bg-2"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-[60vw] h-[60vw] bg-purple-600 rounded-full mix-blend-screen animate-fluid-bg delay-bg-3"></div>
+        <div class="absolute bottom-[20%] right-[30%] w-[40vw] h-[40vw] bg-blue-600 rounded-full mix-blend-screen animate-fluid-bg delay-bg-4"></div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 top-0 border-b border-white/[0.04] bg-[#030303]/40 backdrop-blur-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 relative group">
+                    <div class="absolute inset-0 bg-white/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full"></div>
+                    <img 
+                        src="https://i.ibb.co/gb207JJP/Chat-GPT-Image-9-may-2026-09-22-02-p-m.png" 
+                        alt="i.Logic Logo" 
+                        class="h-8 w-auto object-contain relative z-10 rounded-xl"
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50/030303/ffffff?text=I.LOGIC';"
+                    >
+                    <span class="font-bold text-lg tracking-tight text-white hidden sm:block relative z-10 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+                        i.Logic
+                    </span>
+                </div>
+
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-sm font-medium text-gray-400 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-all">Inicio</a>
+                    <a href="#servicios" class="nav-link text-sm font-medium text-gray-400 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-all">Servicios</a>
+                    <a href="#nosotros" class="nav-link text-sm font-medium text-gray-400 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-all">Nosotros</a>
+                    <a href="#contacto" class="nav-link text-sm font-medium text-gray-400 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] transition-all">Contacto</a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-400 hover:text-white p-2 focus:outline-none">
+                        <i data-lucide="menu" id="icon-menu" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="icon-close" class="hidden w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#030303]/90 backdrop-blur-3xl border-b border-white/5 absolute w-full left-0 top-16 shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-1 sm:px-6">
+                <a href="#inicio" class="nav-link block px-3 py-3 rounded-md text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Inicio</a>
+                <a href="#servicios" class="nav-link block px-3 py-3 rounded-md text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Servicios</a>
+                <a href="#nosotros" class="nav-link block px-3 py-3 rounded-md text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Nosotros</a>
+                <a href="#contacto" class="nav-link block px-3 py-3 rounded-md text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ENVOLTORIO PRINCIPAL (Este div es el que se difumina al cambiar de sección) -->
+    <main id="main-content" class="relative z-10">
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="relative pt-32 pb-20 lg:pt-56 lg:pb-40 flex flex-col items-center justify-center min-h-[90vh] md:min-h-screen">
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                
+                <!-- Texto Principal con Glow -->
+                <div class="relative">
+                    <!-- Orbe central tras el texto -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 blur-[100px] -z-10 rounded-full animate-pulse"></div>
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-[6rem] font-extrabold tracking-tight mb-6 md:mb-8 leading-[1.15] md:leading-[1.1] drop-shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+                        <span class="block reveal-element text-white">Ecosistema de</span>
+                        <span class="block reveal-element reveal-delay-100 mt-2 pb-1">
+                            <span class="text-gradient bg-gradient-to-r from-gray-100 via-indigo-300 to-gray-400 bg-[length:200%_auto] animate-shimmer inline-block">
+                                alto rendimiento.
+                            </span>
+                        </span>
+                    </h1>
+                </div>
+                
+                <p class="reveal-element reveal-delay-200 mt-4 md:mt-6 max-w-2xl text-sm sm:text-base md:text-lg text-gray-400 mx-auto mb-8 md:mb-10 leading-relaxed font-light drop-shadow-md px-2">
+                    En i.Logic, impulsamos tu transformación digital. A través de inteligencia artificial, desarrollo a medida y ciberseguridad, garantizamos la absoluta integridad, privacidad y control de tu información.
+                </p>
+                
+                <div class="reveal-element reveal-delay-300 flex flex-col sm:flex-row justify-center gap-4 w-full px-4 sm:px-0">
+                    <a href="#servicios" class="nav-link group relative inline-flex items-center justify-center px-6 md:px-8 py-4 text-sm font-semibold text-white transition-all duration-300 glass-panel hover:bg-white/[0.08] hover:border-white/20 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] rounded-xl overflow-hidden w-full sm:w-auto">
+                        <span class="relative z-10 flex items-center">
+                            Conoce nuestros servicios
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logos de Tecnologías -->
+        <section class="py-12 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative reveal-element">
+                <div class="flex flex-wrap justify-center gap-8 md:gap-12 lg:gap-24 opacity-30 hover:opacity-70 grayscale transition-all duration-700 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 font-medium tracking-wide"><i data-lucide="code" class="w-4 h-4 sm:w-5 sm:h-5"></i> React</div>
+                    <div class="flex items-center gap-2 font-medium tracking-wide"><i data-lucide="database" class="w-4 h-4 sm:w-5 sm:h-5"></i> Node.js</div>
+                    <div class="flex items-center gap-2 font-medium tracking-wide"><i data-lucide="cloud" class="w-4 h-4 sm:w-5 sm:h-5"></i> AWS</div>
+                    <div class="flex items-center gap-2 font-medium tracking-wide"><i data-lucide="smartphone" class="w-4 h-4 sm:w-5 sm:h-5"></i> Flutter</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios Section -->
+        <section id="servicios" class="py-20 lg:py-32 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 md:mb-24 text-center md:text-left relative reveal-element">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white tracking-tight drop-shadow-lg">Soluciones a tu medida</h2>
+                    <p class="text-gray-400 text-base md:text-lg font-light max-w-2xl mx-auto md:mx-0">
+                        Ofrecemos servicios digitales seguros e independientes, diseñados para empoderar a tu empresa con máxima resiliencia y autonomía.
+                    </p>
+                </div>
+
+                <!-- Cambiamos la cuadrícula a 2 columnas en pantallas grandes para acomodar los 4 servicios (2x2) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Card 1: Desarrollo -->
+                    <div class="reveal-element reveal-delay-100 h-full">
+                        <div class="group relative glass-panel rounded-3xl p-6 md:p-8 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden hover:-translate-y-1 h-full">
+                            <div class="absolute -right-20 -top-20 w-40 h-40 bg-indigo-500/20 blur-[60px] group-hover:bg-indigo-500/30 transition-colors duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-gray-300 mb-6 md:mb-8 group-hover:text-indigo-300 group-hover:border-indigo-500/50 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] transition-all duration-500">
+                                    <i data-lucide="code" class="w-5 h-5 md:w-6 md:h-6"></i>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-gray-100 group-hover:text-white transition-colors tracking-tight">Desarrollo a Medida</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                    Ingeniería de software con rendimiento superior, código limpio y diseño arquitectónico altamente escalable para plataformas corporativas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Inteligencia Artificial (Ahora Separada) -->
+                    <div class="reveal-element reveal-delay-200 h-full">
+                        <div class="group relative glass-panel rounded-3xl p-6 md:p-8 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden hover:-translate-y-1 h-full">
+                            <div class="absolute -right-20 -top-20 w-40 h-40 bg-purple-500/20 blur-[60px] group-hover:bg-purple-500/30 transition-colors duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-gray-300 mb-6 md:mb-8 group-hover:text-purple-300 group-hover:border-purple-500/50 group-hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-500">
+                                    <i data-lucide="brain" class="w-5 h-5 md:w-6 md:h-6"></i>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-gray-100 group-hover:text-white transition-colors tracking-tight">Inteligencia Artificial</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                    Motores avanzados de IA que automatizan tareas, resuelven problemas complejos y generan ventajas competitivas sostenibles para tu negocio.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Traducción (Ahora Separada) -->
+                    <div class="reveal-element reveal-delay-100 h-full">
+                        <div class="group relative glass-panel rounded-3xl p-6 md:p-8 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden hover:-translate-y-1 h-full">
+                            <div class="absolute -right-20 -top-20 w-40 h-40 bg-cyan-500/20 blur-[60px] group-hover:bg-cyan-500/30 transition-colors duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-gray-300 mb-6 md:mb-8 group-hover:text-cyan-300 group-hover:border-cyan-500/50 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all duration-500">
+                                    <i data-lucide="languages" class="w-5 h-5 md:w-6 md:h-6"></i>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-gray-100 group-hover:text-white transition-colors tracking-tight">Traducción Profesional</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                    Herramientas de traducción de alta precisión que eliminan barreras lingüísticas y expanden el alcance de tu negocio globalmente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Ciberseguridad -->
+                    <div class="reveal-element reveal-delay-200 h-full">
+                        <div class="group relative glass-panel rounded-3xl p-6 md:p-8 hover:bg-white/[0.04] transition-all duration-500 overflow-hidden hover:-translate-y-1 h-full">
+                            <div class="absolute -right-20 -top-20 w-40 h-40 bg-blue-500/20 blur-[60px] group-hover:bg-blue-500/30 transition-colors duration-500"></div>
+                            <div class="relative z-10">
+                                <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-gray-300 mb-6 md:mb-8 group-hover:text-blue-300 group-hover:border-blue-500/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all duration-500">
+                                    <i data-lucide="shield" class="w-5 h-5 md:w-6 md:h-6"></i>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-gray-100 group-hover:text-white transition-colors tracking-tight">Ciberseguridad</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                    Arquitecturas de vanguardia y sistemas antivirus bajo el estándar 'Privacy by Design', eliminando dependencias de terceros.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nosotros Section -->
+        <section id="nosotros" class="py-20 lg:py-32 relative">
+            <div class="absolute inset-0 bg-white/[0.01] border-y border-white/[0.02] backdrop-blur-md pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 mb-16 lg:mb-24 reveal-element">
+                    <div class="lg:col-span-5 relative">
+                        <div class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-3 md:mb-4 drop-shadow-[0_0_8px_rgba(129,140,248,0.5)]">Misión</div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 md:mb-6 tracking-tight leading-snug">Impulsamos la transformación digital de tu organización.</h2>
+                    </div>
+                    <div class="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 pl-0 lg:pl-10 relative">
+                        <p class="text-gray-400 text-base md:text-lg leading-relaxed font-light">
+                            Proveer un ecosistema de soluciones tecnológicas propietarias de alto rendimiento. A través de inteligencia artificial avanzada, desarrollo de software a medida y arquitecturas de ciberseguridad de vanguardia, facilitamos herramientas escalables que garantizan la absoluta integridad, privacidad y control de la información de nuestros clientes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 mb-20 lg:mb-32 reveal-element">
+                    <div class="lg:col-span-5 relative">
+                        <div class="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-3 md:mb-4 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]">Visión</div>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 md:mb-6 tracking-tight leading-snug">El estándar en servicios seguros e independientes.</h2>
+                    </div>
+                    <div class="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 pl-0 lg:pl-10 relative">
+                        <p class="text-gray-400 text-base md:text-lg leading-relaxed font-light">
+                            Consolidar a i.Logic como el principal socio tecnológico en la provisión de servicios digitales seguros. Aspiramos a establecer el estándar de la industria en la convergencia de inteligencia artificial, ingeniería de software y protección de datos, empoderando a las empresas para operar con máxima resiliencia, eficiencia y autonomía.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Panel de Compromiso -->
+                <div class="reveal-element">
+                    <div class="glass-panel rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-10 md:p-16 relative overflow-hidden group hover:border-white/10 transition-colors duration-700">
+                        <div class="absolute top-0 right-0 w-[20rem] md:w-[30rem] h-[20rem] md:h-[30rem] bg-indigo-500/10 rounded-full blur-[80px] md:blur-[100px] pointer-events-none group-hover:bg-indigo-500/20 transition-colors duration-1000"></div>
+                        <div class="absolute bottom-0 left-0 w-[15rem] md:w-[20rem] h-[15rem] md:h-[20rem] bg-cyan-500/5 rounded-full blur-[60px] md:blur-[80px] pointer-events-none"></div>
+                        
+                        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start relative z-10">
+                            <div class="flex-shrink-0 relative">
+                                <div class="absolute inset-0 bg-white/20 blur-xl rounded-full"></div>
+                                <div class="relative bg-white/5 border border-white/20 p-5 md:p-6 rounded-2xl md:rounded-3xl text-white shadow-2xl backdrop-blur-xl">
+                                    <i data-lucide="shield-check" class="w-8 h-8 md:w-10 md:h-10"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 md:mb-6 tracking-tight">Compromiso Corporativo</h3>
+                                <p class="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-light">
+                                    El compromiso fundamental de i.Logic radica en la entrega de <strong class="text-white font-semibold drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">certidumbre operativa</strong>. Entendemos que en la economía digital actual, la seguridad, la eficiencia y el control son innegociables. Garantizamos que cada solución de nuestro portafolio está diseñada bajo rigurosos protocolos de calidad. Nuestro propósito es ser el cimiento tecnológico inquebrantable sobre el cual nuestros clientes construyan su crecimiento con total confianza.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Valores Section -->
+        <section class="py-20 lg:py-32 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 md:mb-20 text-center reveal-element">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white tracking-tight drop-shadow-lg">Valores Corporativos</h2>
+                    <p class="text-gray-400 text-base md:text-lg font-light">
+                        Pilares inquebrantables de nuestra infraestructura.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Valores -->
+                    <div class="reveal-element reveal-delay-100">
+                        <div class="glass-panel rounded-2xl p-6 md:p-8 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 h-full">
+                            <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
+                                <div class="text-indigo-400 drop-shadow-[0_0_8px_rgba(129,140,248,0.5)]"><i data-lucide="lock" class="w-5 h-5 md:w-6 md:h-6"></i></div>
+                                <h3 class="text-lg md:text-xl font-semibold text-gray-100 tracking-tight">Privacidad por Diseño</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                La seguridad de los datos no es un complemento, sino el pilar fundamental. Protegemos los activos bajo los estándares más estrictos de ciberseguridad, eliminando dependencias de terceros.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-element reveal-delay-200">
+                        <div class="glass-panel rounded-2xl p-6 md:p-8 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 h-full">
+                            <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
+                                <div class="text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]"><i data-lucide="globe" class="w-5 h-5 md:w-6 md:h-6"></i></div>
+                                <h3 class="text-lg md:text-xl font-semibold text-gray-100 tracking-tight">Soberanía Digital</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                Al desarrollar y distribuir servicios 100% propios, garantizamos el control total sobre operaciones y plataformas, ofreciendo certidumbre y estabilidad a largo plazo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-element reveal-delay-100">
+                        <div class="glass-panel rounded-2xl p-6 md:p-8 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 h-full">
+                            <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
+                                <div class="text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]"><i data-lucide="cpu" class="w-5 h-5 md:w-6 md:h-6"></i></div>
+                                <h3 class="text-lg md:text-xl font-semibold text-gray-100 tracking-tight">Innovación Estratégica</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                Implementamos soluciones de IA y herramientas de traducción que optimizan procesos operativos y generan ventajas competitivas sostenibles.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-element reveal-delay-200">
+                        <div class="glass-panel rounded-2xl p-6 md:p-8 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 h-full">
+                            <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
+                                <div class="text-blue-400 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]"><i data-lucide="layers" class="w-5 h-5 md:w-6 md:h-6"></i></div>
+                                <h3 class="text-lg md:text-xl font-semibold text-gray-100 tracking-tight">Excelencia en Ingeniería</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm leading-relaxed font-light">
+                                Nos regimos por la entrega de productos con un rendimiento superior, código limpio, optimizado y un diseño arquitectónico altamente escalable.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback / Reportes Section -->
+        <section id="contacto" class="py-20 lg:py-32 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="reveal-element">
+                    <div class="glass-panel rounded-[1.5rem] md:rounded-[2rem] p-6 sm:p-8 md:p-14 relative overflow-hidden">
+                        <div class="mb-8 md:mb-12 relative z-10 text-center">
+                            <div class="inline-flex items-center justify-center w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/[0.02] border border-white/10 mb-4 md:mb-6 backdrop-blur-xl shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+                                <i data-lucide="terminal" class="w-6 h-6 md:w-8 md:h-8 text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"></i>
+                            </div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4 tracking-tight drop-shadow-md">
+                                Ayúdanos a mejorar
+                            </h2>
+                            <p class="text-gray-400 text-sm md:text-base font-light max-w-lg mx-auto">
+                                Reporta un problema técnico, una vulnerabilidad o sugiere una mejora para nuestro ecosistema.
+                            </p>
+                        </div>
+
+                        <form class="space-y-6 md:space-y-8 relative z-10" onsubmit="event.preventDefault(); alert('Reporte recibido. El equipo de ingeniería lo revisará en breve.');">
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                                <div class="relative group">
+                                    <input type="text" id="name" class="block w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-sm text-white focus:bg-white/[0.05] focus:border-white/30 focus:ring-0 transition-all outline-none" placeholder="Nombre (Opcional)">
+                                </div>
+                                
+                                <div class="relative group">
+                                    <input type="email" id="email" required class="block w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-sm text-white focus:bg-white/[0.05] focus:border-white/30 focus:ring-0 transition-all outline-none" placeholder="Correo Electrónico *">
+                                </div>
+                            </div>
+                            
+                            <div class="relative">
+                                <select required class="block w-full bg-[#080808] border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-sm text-gray-300 focus:border-white/30 transition-all appearance-none cursor-pointer outline-none shadow-inner">
+                                    <option value="" disabled selected>Seleccione categoría del reporte...</option>
+                                    <option value="mejora">Sugerencia de mejora arquitectónica</option>
+                                    <option value="bug">Reporte de error en sistema (Bug)</option>
+                                    <option value="seguridad">Reporte de vulnerabilidad (Seguridad)</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                    <i data-lucide="chevrons-up-down" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+
+                            <div class="relative group">
+                                <textarea id="details" required rows="5" class="block w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-sm text-white focus:bg-white/[0.05] focus:border-white/30 focus:ring-0 transition-all outline-none resize-none" placeholder="Descripción detallada *"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex justify-center">
+                                <button type="submit" class="group relative inline-flex items-center justify-center px-6 md:px-8 py-3.5 text-sm font-semibold text-[#030303] bg-white rounded-xl hover:bg-gray-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-[1.02] w-full md:w-auto">
+                                    Enviar reporte de sistema
+                                    <i data-lucide="send" class="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-[#030303] border-t border-white/5 pt-16 pb-8 z-10 relative reveal-element">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+                    <div class="flex items-center gap-3">
+                        <img 
+                            src="https://i.ibb.co/gb207JJP/Chat-GPT-Image-9-may-2026-09-22-02-p-m.png" 
+                            alt="i.Logic Logo" 
+                            class="h-6 w-auto object-contain grayscale opacity-50 rounded-lg"
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50/030303/ffffff?text=I.LOGIC';"
+                        >
+                        <span class="font-bold text-lg tracking-tight text-gray-500">i.Logic</span>
+                    </div>
+                    
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-600 hover:text-white hover:drop-shadow-[0_0_5px_rgba(255,255,255,0.5)] transition-all"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-white hover:drop-shadow-[0_0_5px_rgba(255,255,255,0.5)] transition-all"><i data-lucide="github" class="w-4 h-4"></i></a>
+                        <a href="#" class="text-gray-600 hover:text-white hover:drop-shadow-[0_0_5px_rgba(255,255,255,0.5)] transition-all"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-600 text-xs">
+                        &copy; <span id="current-year"></span> i.Logic. Certidumbre Operativa.
+                    </p>
+                    <div class="flex gap-6 text-xs text-gray-600">
+                        <a href="#" class="hover:text-white transition-colors">Términos</a>
+                        <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                        <a href="mailto:hola@ilogic.com" class="hover:text-white transition-colors">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Menu Movil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconMenu.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        // =========================================================================
+        // TRANSICIÓN DE DIFUMINADO AL DAR CLIC EN LA NAVEGACIÓN
+        // =========================================================================
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mainContent = document.getElementById('main-content');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault(); // Evita el salto brusco normal
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Cerrar el menú móvil si está abierto
+                    mobileMenu.classList.add('hidden');
+                    iconMenu.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+
+                    // 1. Inicia el efecto de difuminado intenso en toda la pantalla
+                    mainContent.classList.add('blur-transition');
+                    
+                    // 2. Espera a que la pantalla se desvanezca, te mueve a la sección, y quita el difuminado
+                    setTimeout(() => {
+                        // Saltamos instantáneamente a la sección (sin smooth para que parezca un corte de cámara)
+                        targetElement.scrollIntoView({ behavior: 'auto' });
+                        
+                        setTimeout(() => {
+                            // Revela la nueva sección quitando el difuminado
+                            mainContent.classList.remove('blur-transition');
+                        }, 50); // Pequeño buffer para que el navegador pinte el scroll
+                    }, 400); // 400ms es lo que dura la transición en CSS
+                }
+            });
+        });
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // =========================================================================
+        // ANIMACIÓN DE REVELADO MIENTRAS SE HACE SCROLL MANUAL
+        // =========================================================================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -10% 0px',
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    // Al quitar la clase cuando sales, se volverá a difuminar 
+                    // la próxima vez que entres a la sección
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-element').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+    </script>
+</body>
+</html>
